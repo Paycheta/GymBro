@@ -39,6 +39,8 @@ export default function WorkoutCard({ workout, selectedDayId, data, save }) {
 
   const isCompletedToday = workout.logs?.some((l: any) => l.date === today);
 
+  const [customImageFailed, setCustomImageFailed] = useState(false);
+
   /* ---------- helpers ---------- */
   function updateWorkout(updatedWorkout) {
     return {
@@ -269,12 +271,16 @@ export default function WorkoutCard({ workout, selectedDayId, data, save }) {
     >
       {/* WORKOUT HEADER (image + title) */}
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {workout.imageUri ? (
+        {workout.imageUri && !customImageFailed ? (
           <TouchableOpacity
             onPress={() => setPreviewImage(workout.imageUri)}
             onLongPress={pickImage}
           >
-            <Image source={{ uri: workout.imageUri }} style={styles.thumb} />
+            <Image
+              source={{ uri: workout.imageUri }}
+              style={styles.thumb}
+              onError={() => setCustomImageFailed(true)}
+            />
           </TouchableOpacity>
         ) : libraryImage ? (
           <TouchableOpacity
@@ -374,7 +380,6 @@ export default function WorkoutCard({ workout, selectedDayId, data, save }) {
               }
               style={styles.previewImage}
               contentFit="contain"
-              cachePolicy="none"
             />
           )}
         </TouchableOpacity>
